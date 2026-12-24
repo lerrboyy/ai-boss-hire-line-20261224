@@ -18,10 +18,12 @@ patched version, not the lesson.
 python3 main.py
 ```
 
-Writes the single line (157 characters) to `entry.txt` in the directory named
-by `MAKEFUN_OUTPUT_DIR`, falling back to `/output`. Python standard library
-only, deterministic, validated (single line, max 200 characters) and written
-atomically with mode `0644`.
+Writes the single line (157 characters, 159 UTF-8 bytes) to `entry.txt` in
+the directory named by `MAKEFUN_OUTPUT_DIR`, falling back to `/output`.
+Python standard library only, deterministic, strictly validated (single
+line, max 200 characters, no leading/trailing space or control characters)
+and written atomically with mode `0644`, fsynced before the rename so the
+entry on disk is always complete.
 
 ## License
 
